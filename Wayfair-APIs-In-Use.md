@@ -1,8 +1,11 @@
 ## Auth required
 Please review [the separate page for Authentication / Authorization ](https://github.com/wayfair-contribs/plentymarkets-plugin/wiki/Wayfair-API-Authentication-and-Authorization) which covers the API calls for getting the OAuth tokens required for the APIs described here.
 
+## Official documentation
+The Wayfair APIs may change over time. See [the developer documentation](https://developer.wayfair.com/docs) for the latest information.
+
 ## APIs
-| Action | API Endpoint Suffix | GraphQL Mutation | GraphQL Query | Reference code | "DryRun" flag supported| Available in "Sandbox Environment"| Notes |
+| Action | API Endpoint | GraphQL Mutation | GraphQL Query | Reference code | "DryRun" flag supported| Available in "Sandbox Environment"| Notes |
 | -- | -- | -- | -- | -- | -- | -- | -- |
 | Accept Orders | v1/graphql | [accept](https://developer.wayfair.com/docs/#accept-order-mutation) | - | [AcceptOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/AcceptOrderService.php) | Yes | Yes | |
 | Send ASN to Wayfair | v1/graphql | [shipment](https://developer.wayfair.com/docs/#ship-notification-mutation) | - | [ASNService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/ASNService.php) | Yes | Yes | |
@@ -10,7 +13,6 @@ Please review [the separate page for Authentication / Authorization ](https://gi
 | Fetch Order Details from Wayfair | v1/graphql | - | _purchaseOrders_ **- deprecated - see Notes!** | [PurchaseOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/PurchaseOrderService.php) | See Notes| Yes | **Should be using [getDropshipPurchaseOrders query](https://developer.wayfair.com/docs/#dropship-order-query).** Additionally, the Supplier may need to have "sandbox" environment set up for this to work with "DryRun" |
 | Send inventory amounts to Wayfair | v1/graphql | _save($inventory: [inventoryInput]!)_ **- deprecated - see Notes!** | - | [InventoryService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/InventoryService.php) | Yes | Yes | **Should be using [Save Inventory mutation](https://developer.wayfair.com/docs/#save-inventory-mutation).** |
 | Register a Shipment | v1/graphql | _purchaseOrders_ **- deprecated - see Notes!** | - | [RegisterPurchaseOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/RegisterPurchaseOrderService.php) | No | Yes | **Should be using [Register mutation](https://developer.wayfair.com/docs/#register-mutation)** |
-| Get Shipping Labels for Wayfair Shipping |
-| Get Packing Slips from Wayfair |
-| Get a Customs Document from Wayfair | 
-| Send Logging information to Wayfair |
+| Get Shipping Labels for Wayfair Shipping | [v1/shipping_label](https://developer.wayfair.com/docs/#shipping-label-retrieval) | - | - | [SaveOrderDocumentService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Services/SaveOrderDocumentService.php) | No | No | |
+| Get a Customs Document from Wayfair | v1/customs_document/ | - | - | [SaveCustomsInvoiceService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Services/SaveCustomsInvoiceService.php) | No | ? | Relatively new functionality - required for **some** orders due to "Brexit." |
+| Get Packing Slips from Wayfair | [v1/packing_slip](https://developer.wayfair.com/docs/#packing-slip-retrieval) | - | - | [SavePackingSlipService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Services/SavePackingSlipService.php) | No | No | Packing slips may not always be available/required. |
