@@ -1,0 +1,5 @@
+| Action | API Endpoint Suffix | GraphQL Mutation | GraphQL Query | Reference code | "DryRun" flag supported| Available in "Sandbox Environment"| Notes |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| Accept Orders | v1/graphql | [accept](https://developer.wayfair.com/docs/#accept-order-mutation) | - | [AcceptOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/AcceptOrderService.php) | Yes | Yes | |
+| Send ASN to Wayfair | v1/graphql | [shipment](https://developer.wayfair.com/docs/#ship-notification-mutation) | - | [ASNService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/ASNService.php) | Yes | Yes | |
+| Fetch Multiple Orders | v1/graphql | - | _purchaseOrders_ (see Notes!) | [FetchOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/FetchOrderService.php) | Yes | Yes | **Should be using [getDropshipPurchaseOrders query](https://developer.wayfair.com/docs/#dropship-order-query).** Additionally, the Supplier may need to have "sandbox" environment set up for this to work with "DryRun" |
