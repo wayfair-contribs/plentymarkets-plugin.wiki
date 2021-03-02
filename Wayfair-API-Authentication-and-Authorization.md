@@ -1,5 +1,5 @@
 ## Getting and Using Auth Tokens
-The plugin communicates with the Wayfair APIs on behalf of a supplier, and must use a current OAuth token in order to send/receive data.
+The plugin communicates with the [Wayfair APIs](../Wayfair-APIs) on behalf of a supplier, and must use a current OAuth token in order to send/receive data.
 
 The process a supplier takes to get started with Wayfair and then enter their credentials into the plugin is described in the User Guide for the repository: [EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/en/obtaining_credentials.md) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/de/obtaining_credentials.md).
 
