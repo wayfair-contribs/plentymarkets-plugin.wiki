@@ -13,6 +13,10 @@ Any Auth token will expire 12 hours after its creation. The software must expect
 Wayfair or the Supplier may take actions within Wayfair's systems which will end up invalidating a token before its expiry time. The software should plan for this and fetch a new token when an API operation fails due to a bad token **but this is not implemented as of version 1.1.6.**
 
 ## Scopes
+
+### Production
 As of version 1.1.6 of the plugin, the plugin only interacts with Wayfair's "production" environment and therefore only needs one token per Supplier, even when the plugin is in "test" mode.
+
+### Sandbox
 An API client that interacts with Wayfair's "Sandbox" environment (not yet used in this repository) must obtain a separate OAuth token for that scope.
 
