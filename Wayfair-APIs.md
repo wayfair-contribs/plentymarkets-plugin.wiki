@@ -4,7 +4,7 @@ Please review [the separate page for Authentication / Authorization ](https://gi
 ## Official documentation
 The Wayfair APIs may change over time. See [the developer documentation](https://developer.wayfair.com/docs) for the latest information.
 
-## APIs
+## APIs in Use
 | Action | API Endpoint | GraphQL Mutation | GraphQL Query | Reference code | "DryRun" flag supported| Available in "Sandbox Environment"| Notes |
 | -- | -- | -- | -- | -- | -- | -- | -- |
 | Accept Orders | v1/graphql | [accept](https://developer.wayfair.com/docs/#accept-order-mutation) | - | [AcceptOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Core/Api/Services/AcceptOrderService.php) | Yes | Yes | |
