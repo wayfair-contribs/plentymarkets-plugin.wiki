@@ -22,7 +22,7 @@ This page outlines the current functionalities of the plugin, as a complement to
 
 **3.** Inventory "changes" are increases/decreases/cancellations since the last time Wayfair got an update from the plugin.
 
-**4.** Tracking numbers are sent to Wayfair only for orders that are "shipped on the Supplier's account. Wayfair will provide tracking numbers for the shipments Wayfair sends.
+**4.** Tracking numbers are sent to Wayfair only for orders that are "shipped on the Supplier's account." Wayfair will provide tracking numbers for the shipments Wayfair sends.
 
 **5.** Shipping Labels are provided by Wayfair only for orders that use the "Wayfair Shipping" option. Orders that are "shipped on the Supplier's account" will not have any Wayfair-generated Shipping Labels.
 
