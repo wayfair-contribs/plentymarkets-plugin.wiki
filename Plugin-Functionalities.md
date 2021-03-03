@@ -14,7 +14,7 @@ This page outlines the current functionalities of the plugin, as a complement to
 | Put Wayfair-provided<sup>6</sup> Shipping Labels on Plentymarkets Orders | Triggered | - | [ShipmentRegisterService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Services/ShipmentRegisterService.php) |
 | Put Wayfair-provided Packing Slips<sup>7</sup> on Plentymarkets Orders | Triggered | - | [CreateOrderService](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/src/Services/CreateOrderService.php) |
 
-## Notes
+### Notes
 
 **1.** The large size of the inventory necessitates segmenting the data for collection and sending rather than sending it as one payload.
 
