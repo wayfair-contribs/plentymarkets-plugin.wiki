@@ -1,5 +1,5 @@
 ## Introduction
-This page outlines the current functionalities of the plugin, as a complement to the User Guide. <sub>[EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide_en.md) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide_de.md)</sub>
+This page outlines the current functionalities of the plugin, as a complement to the User Guide <sub>[EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide_en.md) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide_de.md)</sub>.
 
 ## Functionality chart
 | Function | Type | Frequency | Code reference |
@@ -18,7 +18,7 @@ This page outlines the current functionalities of the plugin, as a complement to
 
 **1.** The large size of the inventory necessitates segmenting the data for collection and sending rather than sending it as one payload.
 
-**2.** The supplier controls which Plentymarkets items should be actively listed for sale on Wayfair by using the plugin's settings. <sub>[EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/en/initial_setup.md#5-making-items-available-for-sale-on-wayfair) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/de/initial_setup.md#5-artikel-auf-wayfair-zum-verkauf-anbieten)</sub>
+**2.** The supplier controls which Plentymarkets items should be actively listed for sale on Wayfair by using the plugin's settings <sub>[EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/en/initial_setup.md#5-making-items-available-for-sale-on-wayfair) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/de/initial_setup.md#5-artikel-auf-wayfair-zum-verkauf-anbieten)</sub>.
 
 **3.** Inventory "changes" are increases/decreases/cancellations since the last time Wayfair got an update from the plugin.
 
