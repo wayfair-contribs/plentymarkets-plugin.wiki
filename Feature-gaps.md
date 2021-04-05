@@ -2,6 +2,12 @@
 
 This document covers features that were identified but are not yet included in the solution.
 
+## Update Plentymarkets orders based on Wayfair order changes
+
+The plugin in this repository currently creates Plentymarkets orders for each Wayfair order it picks up via the Wayfair API, and stores the Wayfair order ID in a text field. This "external order ID" is used by reference when making other calls to the Wayfair API, but changes in Wayfair Order data or changes in Wayfair Order status are not replicated on the Plentymarkets application.
+
+Events such as an Order cancellation or a change in shipping address is therefore are not communicated to the user via Plentymarkets and must be handled via other channels. This may result in order fulfillment issues.
+
 ## Support the Sandbox environment
 
 The deprecated "dryRun" flag that was used for testing integrations with some of the Wayfair APIs was an imperfect solution and its use is now discouraged.
