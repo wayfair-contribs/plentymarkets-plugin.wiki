@@ -1,3 +1,9 @@
+## Introduction
+
+This wiki page covers the Wayfair APIs in use by the plugin in this repository.
+
+In general, the modules that use the Wayfair APIs are found in the [src/Core/Api Services](../../tree/main/src/Core/Api/Services) directory and the [src/Services](../../tree/main/src/Services) directory. See the "Reference code" column of the chart found below.
+
 ## Auth required
 
 Please review [the separate page for Authentication / Authorization ](https://github.com/wayfair-contribs/plentymarkets-plugin/wiki/Wayfair-API-Authentication-and-Authorization) which covers the API calls for getting the OAuth tokens required for the APIs described here.
