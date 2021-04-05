@@ -2,7 +2,7 @@
 
 Please review [the separate page for Authentication / Authorization ](https://github.com/wayfair-contribs/plentymarkets-plugin/wiki/Wayfair-API-Authentication-and-Authorization) which covers the API calls for getting the OAuth tokens required for the APIs described here.
 
-Please note that the credentials/tokens used for the Wayfair API endpoint will not work for the "Sandbox" endpoint.
+Please note that the credentials/tokens used for the "real" Wayfair API endpoint will not work for the separate "Sandbox" endpoint.
 
 ## Official documentation
 
