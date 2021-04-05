@@ -32,4 +32,4 @@ This page outlines the current functionalities of the plugin, as a complement to
 
 **6.** Shipping Labels are provided by Wayfair only for orders that use the "Wayfair Shipping" option. Orders that are "shipped on the Supplier's account" will not have any Wayfair-generated Shipping Labels.
 
-**7.** Use of packing slips is generally not required, may not be available for all orders.
+**7.** Use of Packing Slips is generally not required by Wayfair. Packing Slips may not be available for all orders.
