@@ -22,7 +22,11 @@ This page outlines the current functionalities of the plugin, as a complement to
 
 **3.** See [Issue #19](../../issues/119) - due to limitations when using the Plentymarkets plugin framework, **the requisite initial inventory synchronization must be performed manually by the Plentymarkets user,** via a visit to the Inventory page of the plugin's front end. <sub>[EN](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/en/initial_setup.md#8-first-inventory-synchronization) / [DE](https://github.com/wayfair-contribs/plentymarkets-plugin/blob/main/meta/documents/user_guide/de/initial_setup.md#8-ersten-inventar-synchronisation)</sub>.
 
-**4.** Inventory "changes" are increases/decreases/cancellations since the last time Wayfair got an update from the plugin.
+**4.** "Inventory changes" are any of these events happening since the last time Wayfair got an update from the plugin:
+* Increase in amount of inventory for Product / Variation
+* Decrease in amount of inventory for Product / Variation
+* New Product / Variation
+* Product / Variation removed
 
 **5.** Tracking numbers are sent to Wayfair only for orders that are "shipped on the Supplier's account." Wayfair will provide tracking numbers for the shipments Wayfair sends.
 
