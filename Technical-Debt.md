@@ -2,6 +2,26 @@
 
 This document covers technical debt that has been identified in this repository but has not yet been resolved.
 
+## Unreliable Inventory updates that fail to complete or fail to start
+
+As mentioned in [Plugin Functionalities](../Plugin-Functionalities), the plugin MUST send regular Inventory updates to Wayfair:
+* Once per day, send ALL inventory information for all Warehouses for ALL products
+* Every 15 minutes, send ALL inventory information for all Warehouses for every product that has experienced an inventory change (increase, decrease, discontinuation, addition/removal of Warehouse).
+
+**There is no record of any version of this plugin being able to meet this contract,** due to an inability to configure Plentymarkets Cron jobs appropriately, combined with occasional coding issues experienced when the Cron jobs run, such as using the incorrect Plentymarkets APIs.
+
+The ongoing efforts to resolve the issue is evident when looking at [the version history of this repository](../../releases).
+
+The issue is exacerbated by the sheer size of an inventory. It was determined that the original implementation of "Full Inventory syncing" (version 1.1.4 and earlier) was using a Wayfair "full inventory" type, and failing due to out-of-memory issues on the Plentymarkets side when the request payload was being built up. In later 
+
+Even when the inventory sync mechanism was working in a testing environment with a small amount of inventory, it was hindered by another outstanding issue where the user was required to initiate their "first inventory sync" for the following reasons:
+* The "full" inventory had to be run in a "daily" Cron job container in order for the Plentymarkets system to allow it to complete fully
+    * The Plentymarkets code review team rejected an update where the "full" inventory was run as needed inside the "periodic" Cron job, due to the time constraints.
+* The periodic "updates" should be paused/blocked before the first full inventory syncs and during any subsequent "full" inventory syncs. These updates provide no value until the "full" inventory has completed, as they are a "diff" from what Wayfair already knows about the inventory.
+    * Properly blocking/unblocking the Cron jobs via data in the Plentymarkets data storage proved quite difficult, and the plugin often gets "stuck" waiting for some inventory sync to complete, long after the most recent sync has completed or failed.
+
+A symptom of this technical debt was publicized at earlier date via [this issue report](https://github.com/wayfair-contribs/plentymarkets-plugin/issues/207).
+
 ## Validate Supplier IDs when configuring Plentymarkets Warehouse mappings
 
 The Plentymarkets user MUST manually map their Plentymarkets Warehouses to Wayfair Supplier IDs, via the "Warehouses" page in the plugin's UI. The plugin currently lacks proper validation of the Wayfair Supplier ID values, which will lead to data mismatch issues when calling the Wayfair APIs.
