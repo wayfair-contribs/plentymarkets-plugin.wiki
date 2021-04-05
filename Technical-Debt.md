@@ -2,12 +2,21 @@
 
 This document covers technical debt that has been identified in this repository but has not yet been resolved.
 
+## Validate Supplier IDs when configuring Plentymarkets Warehouse mappings
+
+The Plentymarkets user MUST manually map their Plentymarkets Warehouses to Wayfair Supplier IDs, via the "Warehouses" page in the plugin's UI. The plugin currently lacks proper validation of the Wayfair Supplier ID values, which will lead to data mismatch issues when calling the Wayfair APIs.
+
+Expected validation:
+* Supplier ID is in the acceptable format
+* Supplier ID is considered "active" by Wayfair APIs
+* Wayfair data for Supplier is accessible when using the current Wayfair credentials
+
 ## Properly determine the "Next Availability Date" for products
 
 The `getAvailableDate` function found in [InventoryMapper](../../blob/main/src/Mappers/InventoryMapper.php) is used to determine when an out-of-stock product should be expected to be in-stock again.
 
 This is the original implementation, and it lacks documentation. It is unknown if the data source (the `bestBeforeDate` field on a subset of Plentymarkets `Stock Movement` for the Plentymarkets `Variation`) is appropriate.
-Additionally, the search with `VariationStockRepositoryContract` is configured to return 50 items, without any ordering, so it is unclear if the appropriate `Stock Movement` results are being considered.
+Additionally, the search with `VariationStockRepositoryContract` is configured to return 50 items, so it is unclear if the appropriate (most recent, still relevant) `Stock Movement` results are being considered.
 
 ## Create a dedicated Tracking Number service module 
 
