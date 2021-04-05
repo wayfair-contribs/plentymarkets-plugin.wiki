@@ -1,8 +1,26 @@
 ## Auth required
+
 Please review [the separate page for Authentication / Authorization ](https://github.com/wayfair-contribs/plentymarkets-plugin/wiki/Wayfair-API-Authentication-and-Authorization) which covers the API calls for getting the OAuth tokens required for the APIs described here.
 
+Please note that the credentials/tokens used for the Wayfair API endpoint will not work for the "Sandbox" endpoint.
+
 ## Official documentation
+
 The Wayfair APIs may change over time. See [the developer documentation](https://developer.wayfair.com/docs) for the latest information.
+
+## DryRun
+
+As of April 2021, all released versions of the plugin in this repository use a "DryRun" flag when set to "test mode," to help users onboard to Wayfair's platform.
+
+**The "DryRun" flag is deprecated and should NOT be used in perpetuity.**
+
+The "DryRun" flag is a legacy implementation of "just testing," which is supported by a limited set of the Wayfair API methods (see chart below). Transactions are made with the "real" endpoint (api.wayfair.com) and the return data is exactly the same as a "real" interaction with the API, but **no changes are made on the Wayfair back-end**, so "DryRun" cannot be used to test a series of stateful transactions.
+
+## Sandbox
+
+As of April 2021, no released versions of the plugin in this repository use the "Sandbox" environment.
+
+The [Sandbox environment](https://developer.wayfair.com/docs/#test-endpoint) is the current test-time implementation of Wayfair's APIs. Transactions are made with a separate endpoint (sandbox.api.wayfair.com) which uses separate data sources. Unlike the legacy "DryRun" flag, the Sandbox environment is stateful and can be used to test a much larger set of API methods (see chart below).
 
 ## APIs in Use
 | Action | API Endpoint | GraphQL Mutation | GraphQL Query | Reference code | "DryRun" flag supported| Available in "Sandbox Environment"| Notes |
