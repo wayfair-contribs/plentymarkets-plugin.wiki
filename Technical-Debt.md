@@ -2,6 +2,13 @@
 
 This document covers technical debt that has been identified in this repository but has not yet been resolved.
 
+## Properly determine the "Next Availability Date" for products
+
+The `getAvailableDate` function found in [InventoryMapper](../../blob/main/src/Mappers/InventoryMapper.php) is used to determine when an out-of-stock product should be expected to be in-stock again.
+
+This is the original implementation, and it lacks documentation. It is unknown if the data source (the `bestBeforeDate` field on a subset of Plentymarkets `Stock Movement` for the Plentymarkets `Variation`) is appropriate.
+Additionally, the search with `VariationStockRepositoryContract` is configured to return 50 items, without any ordering, so it is unclear if the appropriate `Stock Movement` results are being considered.
+
 ## Create a dedicated Tracking Number service module 
 
 The logic for getting Tracking Numbers is inappropriately included in [the Fetch Document modules](../../blob/main/src/Core/Api/Services/FetchDocumentService.php) and it currently exposes proprietary "Wayfair Tracking Events" instead of serving Tracking Number data to other modules. The comments in the code incorrectly describe the outputs of related functions.
