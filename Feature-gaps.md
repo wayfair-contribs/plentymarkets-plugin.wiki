@@ -2,6 +2,13 @@
 
 This document covers features that were identified but are not yet included in the solution.
 
+## Support the Sandbox environment
+
+The deprecated "dryRun" flag that was used for testing integrations with some of the Wayfair APIs was an imperfect solution and its use is now discouraged.
+Going forward, onboarding to the Wayfair APIs is done using the Sandbox environment as described in [the Wayfair API documentation](https://developer.wayfair.com/docs/).
+
+The plugin does not currently have any ability to send requests to sandbox.api.wayfair.com nor does it obtain/manage the requisite separate OAuth token for the Sandbox environment.
+
 ## Test credentials
 
 The user does not currently have a way to test the Wayfair credentials entered into the settings. This would prevent some service calls related to connectivity errors as the user would know the reason for failed connectivity between the plugin and Wayfair.
