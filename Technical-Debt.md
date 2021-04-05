@@ -27,6 +27,18 @@ Even when the inventory sync mechanism was working in a testing environment with
 
 A symptom of this technical debt was publicized at earlier date via [this issue report](https://github.com/wayfair-contribs/plentymarkets-plugin/issues/207).
 
+## Properly assign the Warehouse for an order, or do not attempt it at all.
+
+The plugin currently attempts to assign a Plentymarkets Warehouse for new Plentymarkets Orders that are created from Wayfair Order data. The logic in use (*first* Plentymarkets Warehouse that is mapped to the incoming Wayfair supplier ID) predates most updates that have been made to the plugin since version 1.1.2 and therefore is not always choosing the most appropriate Plentymarkets Warehouse. Without manual intervention, this also creates artificial load on a single Warehouse when multiple Warehouses are mapped to a single Wayfair Supplier ID.
+
+**It may make sense to switch to assigning no Warehouse, if possible, and forcing the Plentymarkets user to do the assignment.**
+
+The factors required for proper assignment include but are not limited to:
+* Warehouse has mapped to the incoming Wayfair Supplier ID by the user in the UI
+* Warehouse has appropriate stock level for the ordered item(s) and/or is expected to have the right amount of stock for the ordered item(s) sooner than other Warehouses
+* Distance between Warehouse and destination is acceptable
+* Considerations for cross-border commerce between Warehouse and customer
+
 ## Validate Supplier IDs when configuring Plentymarkets Warehouse mappings
 
 The Plentymarkets user MUST manually map their Plentymarkets Warehouses to Wayfair Supplier IDs, via the "Warehouses" page in the plugin's UI. The plugin currently lacks proper validation of the Wayfair Supplier ID values, which will lead to data mismatch issues when calling the Wayfair APIs.
