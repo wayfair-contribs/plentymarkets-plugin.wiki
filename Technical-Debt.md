@@ -13,9 +13,11 @@ As mentioned in [Plugin Functionalities](../Plugin-Functionalities), the plugin 
 The constant efforts to resolve inventory issues are evident when reviewing [the version history of this repository](../../releases):
  * Version 1.1.1 was determined to be failing due to out-of-memory issues on the Plentymarkets side when the request payload was being built up.
   * Version 1.1.2 and later chunked inventory information to attempt to overcome this.
- * Some versions of the plugin used the incorrect Plentymarkets APIs such that no "changes" were ever detected
+ * Some versions of the plugin used the incorrect Plentymarkets APIs such that they were looking for changes to Product data instead of changes to Inventory data.
    * Plentymarkets deprecated/removed the API that was in use by early versions of the plugin.
  * Some versions of the plugin failed to page through the data returned from Plentymarkets APIs and therefore could only provide Wayfair with the inventory data for 50 product variations or fewer.
+ * Some versions of the plugin sent inventory amounts only for Warehouses that had experienced changes, so stock numbers for Products were suddenly much lower than they should have been.
+     * This included Products suddenly having no inventory at all, because it went out of stock in a single Warehouse.
 
 Even when the inventory sync mechanism was working in a testing environment with a small amount of inventory, it was hindered by another outstanding issue where the user was required to initiate their "first inventory sync" for the following reasons:
 * The "full" inventory had to be run in a "daily" Cron job container in order for the Plentymarkets system to allow it to complete fully
