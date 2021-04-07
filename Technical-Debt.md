@@ -31,7 +31,7 @@ A symptom of this technical debt was publicized at earlier date via [this issue 
 
 The plugin currently attempts to assign a Plentymarkets Warehouse for new Plentymarkets Orders that are created from Wayfair Order data. The logic in use (*first* Plentymarkets Warehouse that is mapped to the incoming Wayfair supplier ID) predates most updates that have been made to the plugin since version 1.1.2 and therefore is not always choosing the most appropriate Plentymarkets Warehouse. Without manual intervention, this also creates artificial load on a single Warehouse when multiple Warehouses are mapped to a single Wayfair Supplier ID.
 
-**It may make sense to switch to assigning no Warehouse, if possible, and forcing the Plentymarkets user to do the assignment.**
+**It may make sense to abandon automatic Warehouse assignments if possible, and force the Plentymarkets user to do the assignment.**
 
 The factors required for proper assignment include but are not limited to:
 * Warehouse has mapped to the incoming Wayfair Supplier ID by the user in the UI
@@ -50,7 +50,7 @@ Expected validation:
 
 ## Properly determine the "Next Availability Date" for products
 
-The `getAvailableDate` function found in [InventoryMapper](../../blob/main/src/Mappers/InventoryMapper.php) is used to determine when an out-of-stock product should be expected to be in-stock again.
+The `getAvailableDate` function found in [InventoryMapper](../../blob/main/src/Mappers/InventoryMapper.php) is used to determine when a product should be expected to be brought back in-stock once the on-hand quantity is sold through.
 
 This is the original implementation, and it lacks documentation. It is unknown if the data source (the `bestBeforeDate` field on a subset of Plentymarkets `Stock Movement` for the Plentymarkets `Variation`) is appropriate.
 Additionally, the search with `VariationStockRepositoryContract` is configured to return 50 items, so it is unclear if the appropriate (most recent, still relevant) `Stock Movement` results are being considered.
