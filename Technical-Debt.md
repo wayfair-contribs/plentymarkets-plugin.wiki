@@ -65,3 +65,12 @@ This design is confusing to developers and muddles the contracts for modules in 
 
 Due to the nature of the Plentymarkets storage APIs in use, the data that the plugin gets from Wayfair may be obtainable by other plugins running within the user's Plentymarkets app.
 The caching of sensitive data should be reviewed in order to do it in a more secure way, such as the use of encryption.
+
+## Reenable fetching "isCancelled" field for Purchase Orders
+
+Due to a temporary bug in the Wayfair API, querying for Purchase Orders could fail if the "isCancelled" field was included in the fetched data.
+Purchase Order queries should be updated to start fetching "isCancelled" again, so that the cancellation of a Wayfair Purchase Order may be handled in the Plentymarkets environment.
+
+## "quantityOnOrder" field for Inventory Updates is using incorrect data source
+
+The Wayfair field "quantityOnOrder" for Inventory Updates is an optional indicator to Wayfair for "the amount of stock that the supplier expects to be getting into their warehouse(s) soon." The plguin in Plentymarkets is currently using the Plentymarkets field "reservedStock" to set "quantityOnOrder" but "reservedStock" is "stock that the supplier has already promised to sell to someone else." Therefore, "quantityOnOrder" is always going to be incorrect. If there is a reasonable way to determine "coming soon stock amounts" in Plentymarkets, such a value should be used for "quantityOnOrder" but otherwise the plugin should stop including "quantityOnOrder" in inventory information sent to Wayfair. 
